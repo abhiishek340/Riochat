@@ -1,5 +1,6 @@
 # Riochat
 
+[![CI](https://github.com/abhiishek340/Riochat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abhiishek340/Riochat/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Riochat is a self-hosted AI chat platform for teams and individuals. It connects
