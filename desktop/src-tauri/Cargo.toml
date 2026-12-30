@@ -3,6 +3,7 @@ name = "riochat-desktop"
 version = "0.4.5"
 description = "Riochat desktop client"
 authors = ["Riochat"]
+license = "MIT"
 edition = "2021"
 rust-version = "1.80"
 

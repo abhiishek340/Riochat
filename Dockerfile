@@ -97,7 +97,7 @@ RUN groupadd --system --gid 10001 riochat \
 
 COPY --from=server /out/riochat /app/riochat
 COPY --from=web /src/web/out /app/frontend/out
-COPY NOTICE /app/licenses/Riochat/NOTICE
+COPY LICENSE NOTICE /app/licenses/Riochat/
 
 # Existing configs and environment overrides depend on this exact path.
 ENV FRONTEND_DIST_DIR=/app/frontend/out

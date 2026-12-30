@@ -2,6 +2,7 @@
   "name": "riochat",
   "version": "0.4.5",
   "private": true,
+  "license": "MIT",
   "description": "Riochat monorepo: Go server, web client and desktop shell.",
   "packageManager": "pnpm@11.22.0",
   "engines": {

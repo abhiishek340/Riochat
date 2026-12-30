@@ -1,5 +1,5 @@
 # Keep the image build context small and free of anything private. The build
-# needs only VERSION, NOTICE, the root workspace manifests, web/ and backend/.
+# needs only VERSION, LICENSE, NOTICE, the root workspace manifests, web/ and backend/.
 
 # version control
 .git

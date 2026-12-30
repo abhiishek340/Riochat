@@ -2,6 +2,7 @@
   "name": "@riochat/backend",
   "version": "0.4.5",
   "private": true,
+  "license": "MIT",
   "description": "Thin wrapper so the task runner can drive the Go module; the real build lives in Go tooling.",
   "scripts": {
     "build": "node ../scripts/build-api.mjs",

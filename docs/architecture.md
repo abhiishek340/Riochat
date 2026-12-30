@@ -166,9 +166,8 @@ only; the web client is the shell's own bundled copy. See
 
 `desktop/` is a Tauri 2 application (Rust). Its crate and configuration
 (`desktop/src-tauri/tauri.conf.json`, capabilities, icons, the `riochat-server`
-sidecar entry) are in place and supporting modules of the crate are being
-written, but the application entry point (`run()` in `src-tauri/src/lib.rs`) is
-still empty, so the shell does not start yet. The web client is expected to talk to it through the
+sidecar entry) are in place, and `run()` in `src-tauri/src/lib.rs` starts the
+shell. The web client talks to it through the
 `window.__RIOCHAT_DESKTOP__` bridge. The default CORS list already contains the
 Tauri origins (`tauri://localhost` and `http://tauri.localhost`). Enterprise
 rollout policy for Windows is in [windows-deployment.md](windows-deployment.md).
