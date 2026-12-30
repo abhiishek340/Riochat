@@ -51,6 +51,17 @@ type FieldError struct {
 	Message string `json:"message"`
 }
 
+// BodyTypeError lets a custom UnmarshalJSON report the full client-facing path
+// of a wrongly typed value. encoding/json treats the path of an
+// UnmarshalTypeError from a custom decoder differently across Go versions.
+type BodyTypeError struct {
+	Field string
+	Err   *json.UnmarshalTypeError
+}
+
+func (e *BodyTypeError) Error() string { return e.Field + ": " + e.Err.Error() }
+func (e *BodyTypeError) Unwrap() error { return e.Err }
+
 // BindJSON decodes the request body into dst and validates it using the
 // `binding:"..."` struct tags. On failure it writes the 400 request.invalid_body
 // envelope and returns false.
@@ -104,6 +115,10 @@ func bindBytes(c *gin.Context, raw []byte, dst any) bool {
 				map[string]any{"reason": "json_syntax", "offset": len(raw)}, err)
 		case errors.As(err, &typ):
 			field := typ.Field
+			var located *BodyTypeError
+			if errors.As(err, &located) {
+				field = located.Field
+			}
 			if field == "" {
 				field = "field"
 			}

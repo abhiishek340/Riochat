@@ -163,6 +163,14 @@ func TestPatchSettingsWrongValueTypesNameTheField(t *testing.T) {
 	if code != 400 || ec != "request.invalid_body" || msg != "settings.chat.markdown_render has invalid type" {
 		t.Fatalf("bool: %d %s %s", code, ec, msg)
 	}
+	_, code, ec, msg = patchSettings(env, 1, `{"settings":{"ok":"x","b":[1],"a":2}}`)
+	if code != 400 || ec != "request.invalid_body" || msg != "settings.b has invalid type" {
+		t.Fatalf("first bad key: %d %s %s", code, ec, msg)
+	}
+	_, code, ec, msg = patchSettings(env, 1, `{"settings":5}`)
+	if code != 400 || ec != "request.invalid_body" || msg != "settings has invalid type" {
+		t.Fatalf("not an object: %d %s %s", code, ec, msg)
+	}
 	// A null is read as an empty string, so an unknown key is reported as such.
 	_, code, ec, msg = patchSettings(env, 1, `{"settings":{"a":null}}`)
 	if code != 400 || ec != "user_settings.unknown_key" || msg != "unknown setting key" {
